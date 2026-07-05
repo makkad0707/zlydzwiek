@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odtwarzacz</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+    font-family:Arial,sans-serif;
+}
+
+button{
+    font-size:28px;
+    padding:20px 40px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<button id="btn">▶ Start</button>
+
+<audio id="audio" loop>
+    <source src="Orgasm Boosted Sound Effect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const audio = document.getElementById("audio");
+const btn = document.getElementById("btn");
+
+audio.volume = 1.0;
+
+let started = false;
+
+btn.onclick = async () => {
+
+    if(!started){
+
+        started = true;
+        await audio.play();
+        btn.innerText = "⏸ Pauza";
+        return;
+
+    }
+
+    if(audio.paused){
+
+        audio.play();
+        btn.innerText = "⏸ Pauza";
+
+    }else{
+
+        audio.pause();
+        btn.innerText = "▶ Wznów";
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
